@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-espresso-950: #271108;
+  --color-espresso-900: #3b1a0b;
+  --color-espresso-800: #4e220f;
+  --color-espresso-700: #6a3a1d;
+  --color-espresso-600: #814e2a;
+  --color-caramel: #9d6638;
+  --color-latte: #c19e7a;
+  --color-cream: #f7f1de;
+  --color-gold: #b1855d;
+  --color-ember: #794726;
+  --color-plum: #623319;
+
+  /* shadcn-style semantic tokens, mapped onto the coffee palette so
+     components dropped into components/ui (which style against these
+     names, not raw hex) look native instead of unstyled. */
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-espresso-950);
+  --color-muted: var(--color-espresso-800);
+  --color-muted-foreground: #9a7f6c;
+  --color-secondary: var(--color-espresso-800);
+  --color-secondary-foreground: var(--color-cream);
+  --color-border: rgba(78, 34, 15, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-espresso-950: var(--color-espresso-950);
+  --color-espresso-900: var(--color-espresso-900);
+  --color-espresso-800: var(--color-espresso-800);
+  --color-espresso-700: var(--color-espresso-700);
+  --color-espresso-600: var(--color-espresso-600);
+  --color-caramel: var(--color-caramel);
+  --color-latte: var(--color-latte);
+  --color-cream: var(--color-cream);
+  --color-gold: var(--color-gold);
+  --color-ember: var(--color-ember);
+  --color-plum: var(--color-plum);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-border: var(--color-border);
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-float-slower: float 12s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-slower: spin 70s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-aurora: aurora 18s ease infinite;
+  --animate-steam: steam 3.2s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-22px) translateX(8px) rotate(8deg);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes aurora {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes steam {
+    0% {
+      transform: translateY(0) scaleX(1);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(-60px) scaleX(1.6);
+      opacity: 0;
+    }
   }
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-espresso-700) transparent;
+}
+
+html {
+  background: var(--color-cream);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-espresso-950);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-caramel);
+  color: var(--color-cream);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-espresso-700);
+  border-radius: 8px;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, var(--color-espresso-900), var(--color-caramel), var(--color-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(78, 34, 15, 0.06),
+    rgba(78, 34, 15, 0.02)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(78, 34, 15, 0.12);
+}
+
+.aurora-bg {
+  background: linear-gradient(
+    120deg,
+    var(--color-espresso-950),
+    var(--color-espresso-800),
+    var(--color-plum),
+    var(--color-espresso-900)
+  );
+  background-size: 300% 300%;
+  animation: var(--animate-aurora);
+}
+
+.text-balance {
+  text-wrap: balance;
 }
